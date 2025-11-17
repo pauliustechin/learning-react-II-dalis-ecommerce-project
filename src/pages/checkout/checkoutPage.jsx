@@ -1,9 +1,10 @@
-import { ChekoutHeader } from './CheckoutHeader';
-import './CheckoutPage.css';
+import { ChekoutHeader } from "./CheckoutHeader";
+import "./CheckoutPage.css";
 
 export function CheckoutPage() {
   return (
     <>
+      <link rel="icon" type="image/svg+xml" href="/cart-favicon.png" />
       <title>Checkout</title>
 
       {/* <div className="checkout-header">
@@ -28,8 +29,7 @@ export function CheckoutPage() {
           </div>
         </div>
       </div> */}
-      <ChekoutHeader/>
-
+      <ChekoutHeader />
 
       <div className="checkout-page">
         <div className="page-title">Review your order</div>

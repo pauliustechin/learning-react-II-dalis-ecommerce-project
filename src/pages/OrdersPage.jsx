@@ -1,9 +1,10 @@
-import './OrdersPage.css';
-import { Header } from '../components/header';
+import "./OrdersPage.css";
+import { Header } from "../components/Header";
 
 export function OrdersPage() {
   return (
     <>
+      <link rel="icon" type="image/svg+xml" href="/orders-favicon.png" />
       <title>Orders</title>
       <link rel="stylesheet" href="styles/pages/orders.css"></link>
       {/* <div className="header">
@@ -35,7 +36,7 @@ export function OrdersPage() {
         </div>
       </div> */}
 
-      <Header/>
+      <Header />
 
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
