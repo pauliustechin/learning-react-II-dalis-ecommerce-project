@@ -1,4 +1,4 @@
-import './checkout-header.css';
+import { ChekoutHeader } from './CheckoutHeader';
 import './CheckoutPage.css';
 
 export function CheckoutPage() {
@@ -6,7 +6,7 @@ export function CheckoutPage() {
     <>
       <title>Checkout</title>
 
-      <div className="checkout-header">
+      {/* <div className="checkout-header">
         <div className="header-content">
           <div className="checkout-header-left-section">
             <a href="/">
@@ -27,7 +27,9 @@ export function CheckoutPage() {
             <img src="images/icons/checkout-lock-icon.png" />
           </div>
         </div>
-      </div>
+      </div> */}
+      <ChekoutHeader/>
+
 
       <div className="checkout-page">
         <div className="page-title">Review your order</div>
