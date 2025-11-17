@@ -2,6 +2,8 @@ import { Route, Routes } from "react-router";
 import { HomePage } from "./pages/HomePage";
 import { CheckoutPage } from "./pages/checkout/CheckoutPage";
 import { OrdersPage } from "./pages/OrdersPage";
+import { Tracking } from "./pages/Tracking";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import "./App.css";
 
 function App() {
@@ -15,6 +17,8 @@ function App() {
       {/* TAIP PAT GALIMA NAUDOTI SELF CLOSING TAGS */}
       <Route path="checkout" element={<CheckoutPage />}/>
       <Route path="orders" element={<OrdersPage/>}/>
+      <Route path="tracking" element={<Tracking/>} />
+      <Route path="*" element={<NotFoundPage/>} />
     </Routes>
   );
 }
