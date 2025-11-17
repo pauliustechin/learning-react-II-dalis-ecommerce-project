@@ -1,12 +1,12 @@
 import './OrdersPage.css';
-import './header.css';
+import { Header } from '../components/header';
 
 export function OrdersPage() {
   return (
     <>
       <title>Orders</title>
       <link rel="stylesheet" href="styles/pages/orders.css"></link>
-      <div className="header">
+      {/* <div className="header">
         <div className="left-section">
           <a href="/" className="header-link">
             <img className="logo" src="images/logo-white.png" />
@@ -33,7 +33,9 @@ export function OrdersPage() {
             <div className="cart-text">Cart</div>
           </a>
         </div>
-      </div>
+      </div> */}
+
+      <Header/>
 
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
