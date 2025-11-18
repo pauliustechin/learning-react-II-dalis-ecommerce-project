@@ -3,6 +3,17 @@ import { products } from "../../starting-code/data/products";
 import "./HomePage.css";
 
 export function HomePage() {
+  // pasiimti data is backend naudojam fetch
+  fetch("http://localhost:3000/api/products").then((response) => {
+    // response neduoda data, taciau yra .json metodas, bet jis taip pat asynchronous.
+    // console.log(response);
+    // todel su respone.json() vel naudojam .then()
+    // console.log(response.json());
+    response.json().then((data) => {
+        console.log(data);
+    });
+  });
+
   return (
     <>
       <link rel="icon" type="image/svg+xml" href="/home-favicon.png" />
