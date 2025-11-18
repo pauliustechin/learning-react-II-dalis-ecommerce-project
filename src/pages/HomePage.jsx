@@ -1,9 +1,13 @@
-import axios from 'axios';
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { Header } from "../components/Header";
-import { products } from "../../starting-code/data/products";
+// import { products } from "../../starting-code/data/products";
 import "./HomePage.css";
 
 export function HomePage() {
+
+  const [products, setProducts] =useState([]); 
+
   // // pasiimti data is backend naudojam fetch
   // fetch("http://localhost:3000/api/products").then((response) => {
   //   // response neduoda data, taciau yra .json metodas, bet jis taip pat asynchronous.
@@ -16,11 +20,15 @@ export function HomePage() {
   // });
 
   // svaresniam kodui naudojam npm axios package.
-
-  axios.get("http://localhost:3000/api/products").then((response) => {
-    console.log(response.data);
-  });
-
+  // kad response butu uzkrautas tik viena karta, naudojam useEffect
+  // o ne kiekviena karta kai renderinamas homepage
+  useEffect(() => {
+    axios.get("http://localhost:3000/api/products").then((response) => {
+      // console.log(response.data);
+      setProducts(response.data);
+    });
+    // empty dependency array [] reiskias, kad useEffect runs tik viena kartą.
+  }, []);
 
   return (
     <>
