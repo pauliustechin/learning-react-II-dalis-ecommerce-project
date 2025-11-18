@@ -5,7 +5,6 @@ import { Header } from "../components/Header";
 import "./HomePage.css";
 
 export function HomePage() {
-
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
 
@@ -24,25 +23,36 @@ export function HomePage() {
   // kad response butu uzkrautas tik viena karta, naudojam useEffect
   // o ne kiekviena karta kai renderinamas homepage
   useEffect(() => {
-    axios.get("http://localhost:3000/api/products").then((response) => {
+    // jei nenorime kiekviena karta rasyti http://localhost:3000/
+    // einam i vite.config.js ir darom server proxy configuration
+    // t.y. jei url prasideda /api, tai automatiškai eina i localhost:3000 >>>
+    //     server: {
+    //   proxy: {
+    //     '/api': {
+    //       target: 'http://localhost:3000'
+    //     }
+    //   }
+    // }
+    // TADA vietoje:
+    // axios.get("http://localhost:3000/api/products").then((response) => {
+    // UZTENKA:
+    axios.get("/api/products").then((response) => {
       // console.log(response.data);
       setProducts(response.data);
     });
     // empty dependency array [] reiskias, kad useEffect runs tik viena kartą.
 
-    axios.get("http://localhost:3000/api/cart-items").then((response) => {
+    axios.get("/api/cart-items").then((response) => {
       setCart(response.data);
-    })
+    });
   }, []);
-
-
 
   return (
     <>
       <link rel="icon" type="image/svg+xml" href="/home-favicon.png" />
       <title>Ecommerce project</title>
 
-      <Header cart={cart}/>
+      <Header cart={cart} />
 
       {/* naudojam Header elementa vietoje: */}
       {/* <div className="header">
