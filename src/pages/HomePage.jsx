@@ -6,7 +6,8 @@ import "./HomePage.css";
 
 export function HomePage() {
 
-  const [products, setProducts] =useState([]); 
+  const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
 
   // // pasiimti data is backend naudojam fetch
   // fetch("http://localhost:3000/api/products").then((response) => {
@@ -28,14 +29,20 @@ export function HomePage() {
       setProducts(response.data);
     });
     // empty dependency array [] reiskias, kad useEffect runs tik viena kartą.
+
+    axios.get("http://localhost:3000/api/cart-items").then((response) => {
+      setCart(response.data);
+    })
   }, []);
+
+
 
   return (
     <>
       <link rel="icon" type="image/svg+xml" href="/home-favicon.png" />
       <title>Ecommerce project</title>
 
-      <Header />
+      <Header cart={cart}/>
 
       {/* naudojam Header elementa vietoje: */}
       {/* <div className="header">
